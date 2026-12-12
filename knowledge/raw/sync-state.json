@@ -369,26 +369,26 @@
     "40501d9f528781519eedf6c8979dd90f": {
       "slug": "3d-rotations",
       "title": "3D Rotations: Matrices, Euler Angles and Quaternions",
-      "notion_fetched_at": "2026-11-04T16:47:01.767000+00:00",
-      "synced_at": "2026-11-04T16:47:59.011093+00:00"
+      "notion_fetched_at": "2026-12-11T18:06:54.867000+00:00",
+      "synced_at": "2026-12-11T18:06:57.231283+00:00"
     },
     "40501d9f5287817eb5c4dcbb3e7b7cc2": {
       "slug": "manipulator-jacobian",
       "title": "The Manipulator Jacobian",
-      "notion_fetched_at": "2026-11-04T16:47:05.440000+00:00",
-      "synced_at": "2026-11-04T16:47:59.024469+00:00"
+      "notion_fetched_at": "2026-12-11T18:06:54.867000+00:00",
+      "synced_at": "2026-12-11T18:06:58.397676+00:00"
     },
     "40501d9f52878187ade0e5ca96b148c5": {
       "slug": "inverse-kinematics",
       "title": "Inverse Kinematics",
-      "notion_fetched_at": "2026-11-04T16:47:04.088000+00:00",
-      "synced_at": "2026-11-04T16:47:59.019289+00:00"
+      "notion_fetched_at": "2026-12-11T18:06:54.867000+00:00",
+      "synced_at": "2026-12-11T18:07:00.061986+00:00"
     },
     "40501d9f528781ea9889c9e1169e6858": {
       "slug": "forward-kinematics",
       "title": "Forward Kinematics",
-      "notion_fetched_at": "2026-11-04T16:47:02.959000+00:00",
-      "synced_at": "2026-11-04T16:47:59.014861+00:00"
+      "notion_fetched_at": "2026-12-11T18:06:54.867000+00:00",
+      "synced_at": "2026-12-11T18:07:01.706440+00:00"
     },
     "40b01d9f5287815ca44cd88a6e0c7215": {
       "slug": "discriminative-vs-generative",
@@ -399,14 +399,14 @@
     "40d01d9f528781e3983bcdaad476a6a4": {
       "slug": "robot-arm-dynamics",
       "title": "Robot Arm Dynamics",
-      "notion_fetched_at": "2026-11-04T16:47:06.313000+00:00",
-      "synced_at": "2026-11-04T16:47:59.029285+00:00"
+      "notion_fetched_at": "2026-12-11T18:06:54.867000+00:00",
+      "synced_at": "2026-12-11T18:07:03.798579+00:00"
     },
     "40e01d9f5287813b801dd0e32f9845c7": {
       "slug": "robot-arm-feedback-control",
       "title": "Feedback Control for Robot Arms",
-      "notion_fetched_at": "2026-11-06T16:07:15.372000+00:00",
-      "synced_at": "2026-11-06T16:08:04.879889+00:00"
+      "notion_fetched_at": "2026-12-11T18:06:54.867000+00:00",
+      "synced_at": "2026-12-11T18:07:05.418663+00:00"
     },
     "40e01d9f52878122985fc2caaf5fccc1": {
       "slug": "reinforcement-learning",
@@ -431,7 +431,13 @@
       "title": "Maxwell's Equations",
       "notion_fetched_at": "2026-11-11T06:56:58.801000+00:00",
       "synced_at": "2026-11-11T06:59:41.185238+00:00"
+    },
+    "43301d9f528781ad9625f7fd8a6433c0": {
+      "slug": "robot-arm-motion-planning",
+      "title": "Motion Planning for Robot Arms",
+      "notion_fetched_at": "2026-12-11T18:06:54.867000+00:00",
+      "synced_at": "2026-12-11T18:07:07.190514+00:00"
     }
   },
-  "updated_at": "2026-11-11T06:59:41.185249+00:00"
+  "updated_at": "2026-12-11T18:07:07.190518+00:00"
 }
