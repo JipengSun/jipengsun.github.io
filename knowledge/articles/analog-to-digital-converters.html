@@ -1,0 +1,144 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<title>Analog-to-Digital Converters — Knowledge Share — Jipeng Sun</title>
+	<!-- seo:auto:start -->
+	<meta name="description" content="Almost every sensor reports what it measures as a voltage. A camera pixel turns light into a voltage, a microphone turns sound into one, and a thermometer…" />
+	<meta name="author" content="Jipeng Sun" />
+	<meta name="robots" content="index, follow" />
+	<link rel="canonical" href="https://jipengsun.github.io/knowledge/articles/analog-to-digital-converters.html" />
+	<meta property="og:type" content="article" />
+	<meta property="og:site_name" content="Jipeng Sun — Knowledge Share" />
+	<meta property="og:title" content="Analog-to-Digital Converters" />
+	<meta property="og:description" content="Almost every sensor reports what it measures as a voltage. A camera pixel turns light into a voltage, a microphone turns sound into one, and a thermometer…" />
+	<meta property="og:url" content="https://jipengsun.github.io/knowledge/articles/analog-to-digital-converters.html" />
+	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:title" content="Analog-to-Digital Converters" />
+	<meta name="twitter:description" content="Almost every sensor reports what it measures as a voltage. A camera pixel turns light into a voltage, a microphone turns sound into one, and a thermometer…" />
+	<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Analog-to-Digital Converters","description":"Almost every sensor reports what it measures as a voltage. A camera pixel turns light into a voltage, a microphone turns sound into one, and a thermometer…","url":"https://jipengsun.github.io/knowledge/articles/analog-to-digital-converters.html","mainEntityOfPage":"https://jipengsun.github.io/knowledge/articles/analog-to-digital-converters.html","inLanguage":"en","author":{"@type":"Person","name":"Jipeng Sun","url":"https://jipengsun.github.io/"},"publisher":{"@type":"Person","name":"Jipeng Sun","url":"https://jipengsun.github.io/"},"isPartOf":{"@type":"Blog","name":"Jipeng Sun — Knowledge Share","url":"https://jipengsun.github.io/knowledge-share.html"},"dateModified":"2026-12-13"}</script>
+	<!-- seo:auto:end -->
+	<link rel="stylesheet" href="../../assets/css/main.css" />
+	<link rel="stylesheet" href="../../assets/css/knowledge-article.css" />
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
+	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="(function(){var b=document.querySelector('.kn-body');if(!b)return;b.querySelectorAll('span').forEach(function(s){if(s.children.length)return;var t=s.textContent.trim();if(/^\\\([\s\S]*\\\)$/.test(t)||/^\\\[[\s\S]*\\\]$/.test(t))s.replaceWith(document.createTextNode(t));});renderMathInElement(b,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']});})();"></script>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-LCC4R0HD24"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	  gtag('config', 'G-LCC4R0HD24');
+	</script>
+	<script src="../../assets/js/ga-events.js"></script>
+</head>
+<body class="is-preload kn-page">
+	<div id="wrapper">
+		<header id="header">
+			<p class="site-title"><a href="../../index.html">Jipeng Sun</a></p>
+			<nav class="links">
+				<ul>
+					<li><a href="../../index.html">Home</a></li>
+					<li><a href="../../research.html">Research</a></li>
+					<li class="active"><a href="../../knowledge-share.html">Knowledge Share</a></li>
+					<li><a href="https://sites.northwestern.edu/cs396vrsystems/" data-ga-event="vr_ar_course">VR/AR Course</a></li>
+				</ul>
+			</nav>
+			<nav class="main">
+				<ul>
+					<li class="search"><a class="fa-search" href="#search">Search</a><form id="search" method="get" action="#"><input type="text" name="query" placeholder="Search" /></form></li>
+					<li class="menu"><a class="fa-bars" href="#menu">Menu</a></li>
+				</ul>
+			</nav>
+		</header>
+		<section id="menu">
+			<section><form class="search" method="get" action="#"><input type="text" name="query" placeholder="Search" /></form></section>
+			<section>
+				<ul class="links">
+					<li><a href="../../index.html"><h3>Home</h3><p>Jipeng Sun's Homepage</p></a></li>
+					<li><a href="../../research.html"><h3>Research</h3><p>Publications &amp; Papers</p></a></li>
+					<li><a href="../../knowledge-share.html"><h3>Knowledge Share</h3><p>Study notes</p></a></li>
+					<li><a href="https://sites.northwestern.edu/cs396vrsystems/" data-ga-event="vr_ar_course"><h3>Teaching</h3><p>VR Summer Course</p></a></li>
+				</ul>
+			</section>
+		</section>
+		<div id="main">
+			<article class="post">
+				<header><div class="title"><h1>Analog-to-Digital Converters</h1></div></header>
+				<p class="kn-back"><a href="../../knowledge-share.html">&larr; Back to Knowledge Share</a></p>
+				<div class="kn-body">
+				<p>Almost every sensor reports what it measures as a voltage. A camera pixel turns light into a voltage, a microphone turns sound into one, and a thermometer turns heat into one. A processor, though, works only with numbers, strings of 0s and 1s, so between a sensor and a processor sits an analog-to-digital converter, or ADC. An \(N\)-bit ADC takes a voltage \(v\) within its input range, from 0 up to a reference voltage \(V_{\mathrm{ref}}\), and returns a whole number, its code \(k\), between 0 and \(2^N - 1\); it does this \(f_s\) times a second, its sample rate. To do so it has to answer two questions: when to measure the voltage, and how finely to record each measurement. This note follows those two questions, then the noise that decides how many of the bits mean anything, the circuits that find the number (flash, successive-approximation, pipeline and sigma-delta converters), the thousands of small converters in a camera's image sensor, and the trade between speed, precision and power that decides which design a chip uses.</p>
+				<p>This is the first note of Chip Basics, a series on how chips work, one idea at a time.</p>
+				<h2>Sampling: when to measure</h2>
+				<p>Take the voltage from a microphone, \(v(t)\) at time \(t\). The converter cannot keep every instant, so a clock ticks \(f_s\) times a second, and at each tick the converter takes one sample, the voltage at that instant. Working out a sample's number takes time while the input keeps changing, so the first circuit of most ADCs is a sample-and-hold: a switch closes and lets a small capacitor charge to the input voltage, then opens at the tick, and the capacitor holds that voltage still while the rest of the converter works on it. The samples are the values \(v(nT_s)\), where \(T_s = 1/f_s\) is the time between ticks and \(n\) counts the ticks.</p>
+				<p>How fast must the clock tick? Too slow, and fast wiggles get lost. A wave that wiggles \(f\) times a second and one that wiggles \(|f - m f_s|\) times a second, for any whole number \(m\), can pass through exactly the same samples. Figure 1 (left) shows a wave that wiggles 9 times a second, sampled 10 times a second: the samples trace a slow wave that wiggles once a second, a wave that was never there. This is aliasing, and nothing done to the samples afterwards can tell the two waves apart. The fix is to take more than two samples per cycle of the fastest wiggle. If the input has no wiggles at or above half the sample rate, the samples pin it down completely; that is the Nyquist–Shannon sampling theorem, with \(f_{\max}\) the highest frequency in the input:</p>
+				<p class="kn-math-display">\[f_s > 2 f_{\max}\]</p>
+				<p>Under this condition the input can even be rebuilt exactly between the samples, as a sum of shifted sinc pulses, \(v(t) = \sum_n v(nT_s)\, \mathrm{sinc}\big((t - nT_s)/T_s\big)\) with \(\mathrm{sinc}(u) = \sin(\pi u)/(\pi u)\). Half the sample rate, \(f_s/2\), is called the Nyquist frequency. Human hearing reaches about 20,000 vibrations a second (20 kHz), so a CD stores 44,100 samples a second. Real inputs always carry some higher frequencies, noise if nothing else, so an anti-aliasing filter in front of the converter removes everything above the Nyquist frequency before sampling; the gap between 20 kHz and 22.05 kHz gives the CD's filter room to roll off.</p>
+				<figure class="kn-figure"><img src="../assets/22ba0ee1-0923-4f17-82a5-9d1e9169fb8a.png" alt="Figure from “Sampling: when to measure” in Analog-to-Digital Converters" loading="lazy" /></figure>
+				<p>Figure 1. Left: a wave that wiggles 9 times a second (teal), sampled 10 times a second (dots). The samples lie on a wave that wiggles once a second (dashed), which was never there: aliasing. Right: the microphone's wave from the video, sampled 14 times; each sample is rounded to the nearest of 8 levels (3 bits, codes 000 to 111 at the left) and held until the next sample (yellow staircase). Red: the rounding error of each sample, never more than half a step.</p>
+				<h2>Quantization: how finely</h2>
+				<p>Next, each sample becomes a number. The converter splits its range into \(2^N\) equal steps of width</p>
+				<p class="kn-math-display">\[\Delta = \frac{V_{\mathrm{ref}}}{2^N}\]</p>
+				<p>(one step is also called one LSB, for least significant bit) and rounds each sample to the nearest level, the middle of its step. The code is the number of the step the sample falls in, \(k = \lfloor v/\Delta \rfloor\), where \(\lfloor \cdot \rfloor\) rounds down to a whole number, kept between 0 and \(2^N - 1\); the level it stands for is \((k + \tfrac12)\Delta\). Three bits give 8 levels, with codes from 000 to 111 (Figure 1, right). Each extra bit doubles the number of levels and halves the step.</p>
+				<p>Rounding always leaves an error, \(e = v - (k + \tfrac12)\Delta\), never more than half a step either way, \(|e| \le \Delta/2\). On a busy signal the errors jump from sample to sample, spread evenly between \(-\Delta/2\) and \(\Delta/2\), and they sound like a faint hiss, called quantization noise, whose root-mean-square (rms) size is</p>
+				<p class="kn-math-display">\[e_{\mathrm{rms}} = \frac{\Delta}{\sqrt{12}}\]</p>
+				<p>The largest sine wave the converter can take swings over the whole range: its amplitude is \(V_{\mathrm{ref}}/2\) and its rms value \(V_{\mathrm{ref}}/(2\sqrt{2})\). The ratio of the two, the signal-to-noise ratio in decibels (dB), says how far the signal stands above the hiss:</p>
+				<p class="kn-math-display">\[\mathrm{SNR} = 20 \log_{10} \frac{V_{\mathrm{ref}}/(2\sqrt{2})}{\Delta/\sqrt{12}} = 20 \log_{10}\big(2^N \sqrt{3/2}\big) \approx 6.02\,N + 1.76\ \mathrm{dB}\]</p>
+				<p>Each bit halves the hiss and adds about 6 dB. Sixteen bits give 65,536 levels and about 98 dB, the standard for music on CDs, where the hiss is too faint to hear.</p>
+				<h2>Noise: how many bits are real</h2>
+				<p>Why not keep adding bits? Because the circuit has noise of its own. Electrons in every conductor jiggle with heat, and the jiggle makes the voltage on the sampling capacitor tremble. When the switch opens, the capacitor keeps whatever value the trembling had at that instant, so every sample carries a fresh random offset, with an rms size of</p>
+				<p class="kn-math-display">\[v_{n,\mathrm{rms}} = \sqrt{\frac{k_B T}{C}}\]</p>
+				<p>where \(k_B = 1.38 \times 10^{-23}\) J/K is Boltzmann's constant, \(T\) the temperature in kelvin and \(C\) the capacitance. This kT/C noise does not depend on the switch's resistance: a larger resistance makes more noise, but the capacitor filters away just as much more of it. At room temperature, 300 K, a 1 pF capacitor gives 64 µV rms. For a converter with a 1 V range, one step is 244 µV at 12 bits, so the noise is a quarter of a step; at 16 bits one step is 15 µV, four times smaller than the noise, and the last two bits record only noise. They flicker at random even when the input holds still.</p>
+				<p>So engineers count only the bits that carry real information, the effective number of bits, or ENOB. It comes from the measured ratio of a full-scale sine to everything else in the output, noise and distortion together (the SINAD), by turning the formula above around:</p>
+				<p class="kn-math-display">\[\mathrm{ENOB} = \frac{\mathrm{SINAD} - 1.76\ \mathrm{dB}}{6.02\ \mathrm{dB}}\]</p>
+				<p>A 12-bit converter whose noise brings its SINAD down to 68 dB has an ENOB of 11.</p>
+				<p>Quiet costs power. The noise falls with the square root of the capacitance, so halving it, for one more real bit, takes four times the capacitance, and charging four times the capacitance in the same time takes four times the current. A converter limited by thermal noise pays about four times the power for each extra effective bit.</p>
+				<h2>Finding the number</h2>
+				<p>The circuit at the heart of every converter is the comparator. It says whether one voltage is higher than another, a 1 if it is and a 0 if not.</p>
+				<p>The most direct design compares the sample with every boundary between levels at once. A flash converter has \(2^N - 1\) comparators, each fed one boundary voltage from a chain of equal resistors, and all of them answer in the same moment: those below the sample say 1, those above say 0, and a small logic circuit turns this thermometer pattern into the binary code. It is the fastest design, one comparison per sample, but it needs a comparator for every boundary: 255 for 8 bits, and twice as many for each extra bit, each drawing power and loading the input. Flash converters rarely go beyond 6 to 8 bits.</p>
+				<p>A thriftier design plays higher-or-lower with a single comparator. A successive-approximation (SAR) converter first asks whether the sample is above half the range. If it is, the first bit is 1 and the answer lies in the upper half; then it tries the middle of the part still possible, three quarters of the range, and so on, halving that part at every step and settling one bit per step (Figure 2). For a sample at 0.66 of the range: above 1/2, so 1; below 3/4, so 0; above 5/8, so 1; below 11/16, so 0. The code is 1010, ten, and the sample lies between 10/16 and 11/16 of the range. The trial voltages come from a small digital-to-analog converter, in most designs an array of capacitors sized in powers of two that also samples the input. A SAR converter takes \(N\) steps for \(N\) bits, so it is slower than a flash converter, but it uses very little power, which is why SAR converters sit in most microcontrollers and battery-powered devices.</p>
+				<figure class="kn-figure"><img src="../assets/bc63b206-0425-438c-ad83-6d249f54735a.png" alt="Figure from “Finding the number” in Analog-to-Digital Converters" loading="lazy" /></figure>
+				<p>Figure 2. Successive approximation on a sample at 0.66 of the range. At each step the comparator compares the sample (yellow) with the middle of the part of the range still possible (shaded), the dashed trial level; the answer is the next bit, and the half that holds the sample is kept. Four steps give the code 1010, which is 10: the sample lies between 10/16 and 11/16 of the range.</p>
+				<p>A SAR converter spends one step on every bit. A pipeline converter puts the steps in a row of stages instead. Each stage settles one bit, subtracts that bit's share of the range from its input and doubles what is left, the residue, so the next stage can settle the next bit with the same circuit: for the sample at 0.66, the first stage says 1 and passes on 0.32, the second says 0 and passes on 0.64, the third says 1 and passes on 0.28, and the fourth says 0, the same 1010. While the second stage works on that residue, the first stage already takes the next sample, so a full code comes out every clock tick, a few ticks late. Pipelines are fast and still fairly precise. Real ones settle a little more than one bit per stage, so that small comparator errors in one stage can be corrected digitally by the next.</p>
+				<h2>Sigma-delta: trading speed for precision</h2>
+				<p>Need more precision? A sigma-delta converter (also called delta-sigma) uses one rough comparator, but runs it far faster than the signal needs. Each tick, the input, as a share \(x\) of the range (\(0 \le x &lt; 1\)), is added to a running total \(s\), the sum that sigma in the name refers to. Whenever the total reaches one, the comparator says 1 and one is taken back out, the difference that delta refers to; otherwise it says 0. After \(n\) ticks the total holds everything added minus everything taken out,</p>
+				<p class="kn-math-display">\[s_n = n x - c_n\]</p>
+				<p>where \(c_n\) is the count of ones so far. The total starts at 0 and never reaches 1, since whenever it would, one is taken out, so \(0 \le s_n &lt; 1\). The count of ones therefore keeps up with the input added up: the gap between them is just the running total, always under one (Figure 3), and \(c_n = \lfloor n x \rfloor\). Divided by the ticks, the count gives the input to within one part in \(n\):</p>
+				<p class="kn-math-display">\[\left| x - \frac{c_n}{n} \right| < \frac{1}{n}\]</p>
+				<p>For the input \(x = 0.7316248\ldots\) of Figure 3, 10 ticks give 7 ones, 0.7; a thousand ticks give 731 ones, 0.731; and a million ticks give 731,624 ones, 0.731624, good to one part in a million, about 20 bits, since \(2^{20} \approx 10^6\).</p>
+				<figure class="kn-figure"><img src="../assets/e7095c1f-b33d-4b47-8c8b-22dafaf891f3.png" alt="Figure from “Sigma-delta: trading speed for precision” in Analog-to-Digital Converters" loading="lazy" /></figure>
+				<p>Figure 3. The sigma-delta loop on a steady input \(x = 0.7316248\ldots\): the input added up tick by tick (yellow line, \(n x\) after \(n\) ticks) and the ones the comparator has counted (white staircase; the bits are under the ticks). The gap between them (orange) is the running total, always under one. So the count divided by the ticks is within \(1/n\) of the input: 0.7 after 10 ticks, 0.731 after a thousand, 0.731624 after a million, about 20 bits.</p>
+				<p>Counting is the crudest of digital filters, and with it the error shrinks only in proportion to the ticks: one more bit costs twice the ticks. Real sigma-delta converters do better. A sharper digital filter weighs the bits instead of just counting them, and the loop pushes the rounding error of its 1-bit comparator toward high frequencies, where the filter removes it (noise shaping); loops with two to five running totals push it further. With a good filter, each doubling of the ticks per output number, the oversampling ratio, adds about 1.5 bits for a loop with one running total and about 2.5 bits for a loop with two, so audio converters reach 16 to 24 bits with 64 to 256 ticks per output sample. Still, every number takes many ticks, so sigma-delta converters suit signals that change slowly: audio, weighing scales, heart monitors and other slow sensor readouts.</p>
+				<h2>A camera's ADCs</h2>
+				<p>An image sensor has millions of pixels, and in every frame each pixel's voltage must become a number, many times a second. Most CMOS image sensors place a simple converter under every column of pixels and convert a whole row at once. The usual column converter is a single-slope ADC (Figure 4): a ramp voltage shared by all the columns rises steadily while a counter, also shared, counts clock ticks. Each column's comparator watches the ramp, and when the ramp passes its pixel's voltage, the column keeps the count at that moment: the count is the pixel's number. One conversion is slow, up to \(2^N\) ticks for \(N\) bits (1,024 for 10 bits), but thousands of columns convert side by side. A 12-megapixel sensor with 3,000 rows read 30 times a second has about 11 µs per row, so a 10-bit ramp needs a counter clock of about 100 MHz. The same ramp also cleans up the pixel's own offsets: many sensors convert each pixel twice, once just after resetting it and once with its signal, and keep the difference (correlated double sampling), for instance by counting down during the first ramp and up during the second.</p>
+				<figure class="kn-figure"><img src="../assets/6f2569c7-e11e-42f6-a40b-e17483f3ce86.png" alt="Figure from “A camera&#x27;s ADCs” in Analog-to-Digital Converters" loading="lazy" /></figure>
+				<p>Figure 4. A single-slope converter as in a camera's columns. A ramp shared by every column rises one step per count of a shared counter (here 64 counts, 6 bits). Each column's comparator flips when the ramp passes its pixel's voltage (dashed), and the column keeps the count at that moment: 14, 31, 43 and 56 for these four pixels.</p>
+				<h2>Speed, precision and power</h2>
+				<p>Every design trades among speed, precision and power. Flash and pipeline converters are built for speed, sigma-delta converters for precision, and SAR converters for low power, and a camera gets its speed from thousands of slow converters working side by side. Roughly, flash converters reach billions of samples a second at 6 to 8 bits; pipelines run from tens of millions to about a billion samples a second at 10 to 16 bits; SAR converters cover the wide middle, 8 to 18 bits at up to tens of millions of samples a second, on the least energy per sample; and sigma-delta converters give 16 to 24 bits at audio rates and below. One number puts them all on the same scale, the energy per conversion step (Walden's figure of merit),</p>
+				<p class="kn-math-display">\[\mathrm{FOM} = \frac{P}{2^{\mathrm{ENOB}} f_s}\]</p>
+				<p>with \(P\) the converter's power: the energy it spends on a sample, divided by the number of levels it really tells apart.</p>
+				<h2>In practice</h2>
+				<ul><li>Driving the input. The sampling capacitor must charge to within a fraction of a step while the switch is closed, so the amplifier in front of the converter, and the reference that sets \(V_{\mathrm{ref}}\), often limit the accuracy more than the converter itself.</li><li>Linearity. Real steps are not all exactly \(\Delta\) wide. Datasheets give the error in each step's width (differential nonlinearity, DNL) and in each level's position (integral nonlinearity, INL) in fractions of a step; a step that shrinks to nothing, a DNL of \(-1\) step, is a missing code.</li><li>Dither. A little noise added before rounding turns the error on a quiet, slowly changing signal from patterned distortion into a steady hiss, and lets averaging resolve finer than a step.</li><li>Clock jitter. A sample taken slightly early or late on a fast-changing input has the wrong value, so at high input frequencies the clock's timing noise limits the converter: for an input at frequency \(f_{\mathrm{in}}\) and an rms timing error \(\sigma_t\), \(\mathrm{SNR} = -20 \log_{10}(2\pi f_{\mathrm{in}} \sigma_t)\).</li><li>Time-interleaving. Several converters taking turns on the same input multiply the sample rate, as long as their offsets, gains and timing match.</li></ul>
+				<p>Together these pieces describe how a chip turns any sensor's voltage into numbers: sample fast enough, round finely enough, keep the noise below a step, and pick the circuit whose trade of speed, precision and power suits the signal.</p>
+				</div>
+			</article>
+			<section id="footer">
+				<ul class="icons">
+					<li><a href="https://github.com/JipengSun" class="icon brands fa-github"><span class="label">Github</span></a></li>
+					<li><a href="https://www.linkedin.com/in/jipeng-sun-2400bb115/" class="icon brands fa-linkedin"><span class="label">Linkedin</span></a></li>
+					<li><a href="https://www.youtube.com/@JPSun-science" class="icon brands fa-youtube" rel="me" data-ga-event="youtube"><span class="label">YouTube</span></a></li>
+					<li><a href="https://scholar.google.com/citations?user=eKkSQiEAAAAJ&amp;hl=en" class="icon" data-ga-event="google_scholar"><svg aria-hidden="true" class="svg-inline--fa fa-graduation-cap fa-fw" data-icon="graduation-cap" data-prefix="fas" focusable="false" role="img" viewBox="0 0 640 512"><path fill="currentColor" d="M320 32c-8.1 0-16.1 1.4-23.7 4.1L15.8 137.4C6.3 140.9 0 149.9 0 160s6.3 19.1 15.8 22.6l57.9 20.9C57.3 229.3 48 259.8 48 291.9v28.1c0 28.4-10.8 57.7-22.3 80.8c-6.5 13-13.9 25.8-22.5 37.6C0 442.7-.9 448.3.9 453.4s6 8.9 11.2 10.2l64 16c4.2 1.1 8.7.3 12.4-2s6.3-6.1 7.1-10.4c8.6-42.8 4.3-81.2-2.1-108.7C90.3 344.3 86 329.8 80 316.5V291.9c0-30.2 10.2-58.7 27.9-81.5c12.9-15.5 29.6-28 49.2-35.7l157-61.7c8.2-3.2 17.5.8 20.7 9s-.8 17.5-9 20.7l-157 61.7c-12.4 4.9-23.3 12.4-32.2 21.6l159.6 57.6c7.6 2.7 15.6 4.1 23.7 4.1s16.1-1.4 23.7-4.1L624.2 182.6c9.5-3.4 15.8-12.5 15.8-22.6s-6.3-19.1-15.8-22.6L343.7 36.1C336.1 33.4 328.1 32 320 32zM128 408c0 35.3 86 72 192 72s192-36.7 192-72L496.7 262.6 354.5 314c-11.1 4-22.8 6-34.5 6s-23.5-2-34.5-6L143.3 262.6 128 408z"></path></svg><span class="label">Google Scholar</span></a></li>
+					<li><a href="mailto:jipeng.sun@princeton.edu" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+				</ul>
+				<p class="copyright">&copy; JIPENG SUN <a href="https://jipengsun.github.io/">jipengsun.github.io</a>.</p>
+			</section>
+		</div>
+	</div>
+	<script src="../../assets/js/jquery.min.js"></script>
+	<script src="../../assets/js/browser.min.js"></script>
+	<script src="../../assets/js/breakpoints.min.js"></script>
+	<script src="../../assets/js/util.js"></script>
+	<script src="../../assets/js/main.js"></script>
+</body>
+</html>

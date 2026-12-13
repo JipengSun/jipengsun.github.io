@@ -81,6 +81,7 @@ TOPIC: dict[str, tuple[str, str, str | None]] = {
     "robot-arm-dynamics": ("Robotics", "robotics", None),
     "robot-arm-feedback-control": ("Robotics", "robotics", None),
     "robot-arm-motion-planning": ("Robotics", "robotics", None),
+    "analog-to-digital-converters": ("Chip Design", "chip-design", None),
     "reinforcement-learning": ("Machine Learning", "machine-learning", None),
     "variational-autoencoder": ("Machine Learning", "machine-learning", None),
     "generative-adversarial-network": ("Machine Learning", "machine-learning", None),
